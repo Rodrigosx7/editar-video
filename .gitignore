@@ -1,0 +1,13 @@
+node_modules/
+.venv*/
+__pycache__/
+*.pyc
+ferramentas/deepfilter/*.exe
+ferramentas/animation-skills/kit/vendor/
+ferramentas/remotion/out/
+ferramentas/remotion/public/*/
+edicoes/
+exportacoes/
+build/
+.DS_Store
+Thumbs.db

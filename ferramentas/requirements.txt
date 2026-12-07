@@ -1,0 +1,5 @@
+stable-ts
+numpy
+scipy
+librosa
+pillow
