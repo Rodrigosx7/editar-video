@@ -1,4 +1,4 @@
-import "@fontsource-variable/manrope";
+import "@fontsource-variable/inter-tight";
 import React from "react";
 import {
   AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring,
@@ -6,9 +6,9 @@ import {
 } from "remotion";
 import dados from "../public/ed002/palavras.json";
 
-const MARINHO = "#021F4A", ROYAL = "#023882", ELETRICO = "#0158CF", CEU = "#0297F9", CIANO = "#0CE4FC", CLARO = "#F7FAFC";
+const MARINHO = "#111111", ROYAL = "#2A2A2A", ELETRICO = "#E64A12", CEU = "#FF5A1F", CIANO = "#FF8A3D", CLARO = "#F3F3F1";
 const VERMELHO = "#E5484D", VERDE_WA = "#25D366";
-const FONTE = "'Manrope Variable', Manrope, sans-serif";
+const FONTE = "'Inter Tight Variable', sans-serif";
 const FPS = 30;
 const f = (s: number) => Math.round(s * FPS);
 
@@ -98,7 +98,7 @@ const Legenda: React.FC = () => {
             <span key={i} style={{
               fontFamily: FONTE, fontWeight: 800, fontSize: split ? 62 : 76, letterSpacing: -1, display: "inline-block",
               color: dest ? CEU : split ? MARINHO : "white",
-              WebkitTextStroke: split ? undefined : "3px #021F4A", paintOrder: "stroke fill",
+              WebkitTextStroke: split ? undefined : "3px #111111", paintOrder: "stroke fill",
               textShadow: split ? undefined : "0 6px 18px rgba(0,0,0,.45)",
               transform: `translateY(${interpolate(s, [0, 1], [24, 0])}px) scale(${interpolate(s, [0, 1], [0.85, 1])})`,
             }}>{p.w.replace(/[.,?]$/, "")}</span>

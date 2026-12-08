@@ -28,4 +28,4 @@ Base: `ferramentas/animation-skills` (cópia de artemnovitckii/claude-animation-
 4. Veja a folha `<nome>.sheet.jpg` (moldura vermelha = área segura do Instagram) e entregue o mp4.
 5. O clipe entra na edição como insert/B-roll (Remotion `<OffthreadVideo>` ou corte no FFmpeg). Não sobrescreva arquivos (`_v1`, `_v2`).
 
-Cores da marca para `accent`: `#0CE4FC` ciano, `#0297F9` céu, `#0158CF` elétrico.
+Cores da marca para `accent`: `#FF5A1F` laranja, `#FF8A3D` laranja claro, `#111111` preto.

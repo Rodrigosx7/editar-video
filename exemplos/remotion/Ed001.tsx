@@ -1,4 +1,4 @@
-import "@fontsource-variable/manrope";
+import "@fontsource-variable/inter-tight";
 import React from "react";
 import {
   AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring,
@@ -7,8 +7,8 @@ import {
 import dados from "../public/ed001/palavras.json";
 
 // Paleta da marca
-const MARINHO = "#021F4A", ROYAL = "#023882", ELETRICO = "#0158CF", CEU = "#0297F9", CIANO = "#0CE4FC", CLARO = "#F7FAFC";
-const FONTE = "'Manrope Variable', Manrope, sans-serif";
+const MARINHO = "#111111", ROYAL = "#2A2A2A", ELETRICO = "#E64A12", CEU = "#FF5A1F", CIANO = "#FF8A3D", CLARO = "#F3F3F1";
+const FONTE = "'Inter Tight Variable', sans-serif";
 const FPS = 30;
 const f = (s: number) => Math.round(s * FPS);
 
@@ -100,7 +100,7 @@ const Legenda: React.FC = () => {
             <span key={i} style={{
               fontFamily: FONTE, fontWeight: 800, fontSize: split ? 64 : 78, letterSpacing: -1,
               color: dest ? CEU : split ? MARINHO : "white",
-              WebkitTextStroke: split ? undefined : "3px #021F4A",
+              WebkitTextStroke: split ? undefined : "3px #111111",
               paintOrder: "stroke fill",
               textShadow: split ? undefined : "0 6px 18px rgba(0,0,0,.45)",
               opacity: ativo ? 1 : 0.0,

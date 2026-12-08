@@ -8,13 +8,13 @@ export const TextoTeste: React.FC<TextoTesteProps> = ({ texto, destaque = "", fu
   const { fps } = useVideoConfig();
   const palavras = texto.split(" ");
   return (
-    <AbsoluteFill style={{ backgroundColor: fundo ? "#F7FAFC" : "transparent", justifyContent: "center", alignItems: "center", padding: 80 }}>
+    <AbsoluteFill style={{ backgroundColor: fundo ? "#F3F3F1" : "transparent", justifyContent: "center", alignItems: "center", padding: 80 }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 24, justifyContent: "center", fontFamily: "Manrope, Inter, sans-serif", fontWeight: 800, fontSize: 110, lineHeight: 1.1 }}>
         {palavras.map((p, i) => {
           const s = spring({ frame: frame - i * 5, fps, config: { damping: 14 } });
           const ehDestaque = p.toLowerCase().replace(/[^\p{L}]/gu, "") === destaque.toLowerCase();
           return (
-            <span key={i} style={{ color: ehDestaque ? "#0297F9" : "#021F4A", opacity: s, transform: `translateY(${interpolate(s, [0, 1], [80, 0])}px)` }}>
+            <span key={i} style={{ color: ehDestaque ? "#FF5A1F" : "#111111", opacity: s, transform: `translateY(${interpolate(s, [0, 1], [80, 0])}px)` }}>
               {p}
             </span>
           );
