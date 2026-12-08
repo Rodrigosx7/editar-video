@@ -41,7 +41,7 @@ const PASSOS = [
   { n: "3", t: "Desenvolvimento", sub: "você acompanha cada etapa", s: T("3") },
   { n: "4", t: "Entrega", sub: "acessos no seu nome, equipe treinada", s: T("4") },
 ];
-const DESTAQUES = ["paracatu", "sozinho", "concorrente", "maps", "site", "whatsapp", "impulse", "quatro", "diagnostico", "desenvolvimento", "entrega", "sua", "direct"];
+const DESTAQUES = ["paracatu", "sozinho", "concorrente", "maps", "site", "whatsapp", "napratica", "quatro", "diagnostico", "desenvolvimento", "entrega", "sua", "direct"];
 
 const isSplit = (t: number) => t < S.virada || (t >= S.passos && t < S.segredo);
 
@@ -264,7 +264,7 @@ const Passos: React.FC = () => {
   const ALT = 150;
   return (
     <PainelTopo>
-      <div style={{ position: "absolute", top: 230, left: 70, fontSize: 42, fontWeight: 800, color: MARINHO }}>como a <span style={{ color: CEU }}>Impulse</span> trabalha</div>
+      <div style={{ position: "absolute", top: 230, left: 70, fontSize: 42, fontWeight: 800, color: MARINHO }}>como a <span style={{ color: CEU }}>Na Prática</span> trabalha</div>
       <div style={{ position: "absolute", top: 320, left: 70, right: 70 }}>
         <div style={{ position: "absolute", left: 43, top: 40, width: 8, height: ALT * 3, background: "#D6E4F5", borderRadius: 4 }} />
         <div style={{ position: "absolute", left: 43, top: 40, width: 8, height: ALT * 3 * prog, background: `linear-gradient(${ELETRICO}, ${CIANO})`, borderRadius: 4 }} />
@@ -328,8 +328,8 @@ const Cta: React.FC = () => {
       </div>
       {/* adesivo: borda branca grossa, leve rotação, pop */}
       {(() => {
-        const a = spring({ frame: frame - f(T("impulse", 2) - S.cta), fps: FPS, config: { damping: 9 } });
-        return <div style={{ marginTop: 26, fontSize: 54, fontWeight: 800, color: MARINHO, background: "white", padding: "10px 30px", borderRadius: 20, border: `6px solid white`, boxShadow: "0 8px 0 rgba(2,31,74,.35), 0 14px 30px rgba(0,0,0,.35)", transform: `scale(${a}) rotate(${interpolate(a, [0, 1], [12, 4])}deg)` }}>@impulseptu</div>;
+        const a = spring({ frame: frame - f(T("napratica", 2) - S.cta), fps: FPS, config: { damping: 9 } });
+        return <div style={{ marginTop: 26, fontSize: 54, fontWeight: 800, color: MARINHO, background: "white", padding: "10px 30px", borderRadius: 20, border: `6px solid white`, boxShadow: "0 8px 0 rgba(2,31,74,.35), 0 14px 30px rgba(0,0,0,.35)", transform: `scale(${a}) rotate(${interpolate(a, [0, 1], [12, 4])}deg)` }}>@napraticaofc</div>;
       })()}
     </AbsoluteFill>
   );
@@ -345,8 +345,8 @@ const CardFinal: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 40%, ${ELETRICO} 0%, ${ROYAL} 45%, ${MARINHO} 100%)`, clipPath: `circle(${fundo * 150}% at 50% 50%)`, alignItems: "center", justifyContent: "center", fontFamily: FONTE }}>
       <div style={{ position: "absolute", width: 620, height: 620, borderRadius: "50%", border: `4px dashed ${CIANO}55`, transform: `rotate(${frame * 2}deg)`, top: 420 }} />
-      <Img src={staticFile("ed002/impulse-avatar-c4-1080px.png")} style={{ width: 300, height: 300, borderRadius: 70, transform: `scale(${a})`, boxShadow: `0 0 80px ${CIANO}88`, marginTop: -120 }} />
-      <div style={{ fontSize: 96, fontWeight: 800, color: "white", marginTop: 70, opacity: b, transform: `translateY(${interpolate(b, [0, 1], [40, 0])}px)` }}>@impulseptu</div>
+      <Img src={staticFile("ed002/avatar.png")} style={{ width: 300, height: 300, borderRadius: 70, transform: `scale(${a})`, boxShadow: `0 0 80px ${CIANO}88`, marginTop: -120 }} />
+      <div style={{ fontSize: 96, fontWeight: 800, color: "white", marginTop: 70, opacity: b, transform: `translateY(${interpolate(b, [0, 1], [40, 0])}px)` }}>@napraticaofc</div>
       <div style={{ marginTop: 34, fontSize: 52, fontWeight: 800, color: MARINHO, background: CIANO, borderRadius: 60, padding: "20px 54px", opacity: c, transform: `scale(${interpolate(c, [0, 1], [0.7, 1])})` }}>Chama no direct</div>
       <div style={{ marginTop: 36, fontSize: 38, fontWeight: 600, color: "#BFD9F7", opacity: c }}>Paracatu e Noroeste de Minas</div>
     </AbsoluteFill>

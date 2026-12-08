@@ -1,6 +1,6 @@
 # Skill "editar-video" para Claude Code
 
-Skill para o Claude Code editar vídeos curtos (Reels, TikTok, Shorts) a partir do vídeo bruto. Ela transcreve a fala, corta as pausas e monta legenda palavra a palavra, cards animados, zoom, efeitos sonoros e trilha. Depois confere tudo antes de entregar. Feita pela **Impulse**.
+Skill para o Claude Code editar vídeos curtos (Reels, TikTok, Shorts) a partir do vídeo bruto. Ela transcreve a fala, corta as pausas e monta legenda palavra a palavra, cards animados, zoom, efeitos sonoros e trilha. Depois confere tudo antes de entregar. Feita por **Rodrigo Justo**.
 
 ## O que ela faz
 1. Transcreve a fala com Whisper (stable-ts), com o tempo de cada palavra.
@@ -46,7 +46,7 @@ npx skills add remotion-dev/skills
 Abra o Claude Code nesta pasta, coloque o vídeo em `edicoes/ed001-nome/bruto/` e peça **"edita meu vídeo"** (ou `/editar-video`). A skill para em três pontos para você aprovar: o plano, os efeitos de cada cena e uma prévia de 8 segundos. Depois renderiza, confere e entrega em `exportacoes/`.
 
 ## Personalize para a sua marca
-A seção "Identidade" do `SKILL.md` traz as cores, a fonte e o @ da Impulse. Troque pelos da sua marca e coloque seu logo em `recursos/marca/`.
+A seção "Identidade" do `SKILL.md` traz as cores e a fonte padrão (preto, branco e laranja). Troque pelos da sua marca e coloque seu logo em `recursos/marca/`.
 
 ## Licenças
-Este projeto usa a licença MIT (arquivo `LICENSE`), © 2026 Impulse. O código e os textos de terceiros usados aqui estão listados, com a licença de cada um, em `recursos/registro-de-recursos.md` e nos arquivos `LICENSE` de cada pasta. O Remotion é gratuito para equipes de até 3 pessoas; empresas maiores precisam da licença da empresa ([remotion.dev/license](https://remotion.dev/license)).
+Este projeto usa a licença MIT (arquivo `LICENSE`), © 2026 Rodrigo Justo. O código e os textos de terceiros usados aqui estão listados, com a licença de cada um, em `recursos/registro-de-recursos.md` e nos arquivos `LICENSE` de cada pasta. O Remotion é gratuito para equipes de até 3 pessoas; empresas maiores precisam da licença da empresa ([remotion.dev/license](https://remotion.dev/license)).

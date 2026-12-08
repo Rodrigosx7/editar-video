@@ -6,7 +6,7 @@ import {
 } from "remotion";
 import dados from "../public/ed001/palavras.json";
 
-// Paleta Impulse
+// Paleta da marca
 const MARINHO = "#021F4A", ROYAL = "#023882", ELETRICO = "#0158CF", CEU = "#0297F9", CIANO = "#0CE4FC", CLARO = "#F7FAFC";
 const FONTE = "'Manrope Variable', Manrope, sans-serif";
 const FPS = 30;
@@ -18,7 +18,7 @@ export const ED001_FRAMES = f(FIM);
 
 // Seções (segundos, no tempo já cortado)
 const A_FIM = 3.08, B_FIM = 6.9, C_FIM = 8.36;
-const DESTAQUES = ["concorrente", "venda", "impulse", "site", "google", "profissional", "shopee", "mercado", "livre"];
+const DESTAQUES = ["concorrente", "venda", "napratica", "site", "google", "profissional", "shopee", "mercado", "livre"];
 
 // zoom por trecho entre cortes (alterna para esconder o jump cut)
 const ZOOMS = [1.0, 1.1, 1.0, 1.15, 1.0, 1.28, 1.0, 1.08, 1.0, 1.08, 1.0];
@@ -178,7 +178,7 @@ const ListaProblemas: React.FC = () => {
   );
 };
 
-// ---------- Seção C: "A Impulse resolve isso" ----------
+// ---------- Seção C: "A Na Prática resolve isso" ----------
 const Virada: React.FC = () => {
   const frame = useCurrentFrame();
   const flash = interpolate(frame, [0, 3, 10], [0, 0.85, 0], { extrapolateRight: "clamp" });
@@ -190,8 +190,8 @@ const Virada: React.FC = () => {
       <AbsoluteFill style={{ background: CEU, opacity: flash }} />
       <AbsoluteFill style={{ top: 170, alignItems: "center", fontFamily: FONTE }}>
         <div style={{ display: "flex", alignItems: "center", gap: 26, transform: `scale(${interpolate(a, [0, 1], [0.6, 1])})`, opacity: a }}>
-          <Img src={staticFile("ed001/impulse-avatar-c4-1080px.png")} style={{ width: 130, height: 130, borderRadius: 30, boxShadow: `0 0 50px ${CIANO}` }} />
-          <span style={{ fontSize: 130, fontWeight: 800, color: "white", letterSpacing: -3, textShadow: `0 0 40px ${CEU}` }}>Impulse</span>
+          <Img src={staticFile("ed001/avatar.png")} style={{ width: 130, height: 130, borderRadius: 30, boxShadow: `0 0 50px ${CIANO}` }} />
+          <span style={{ fontSize: 130, fontWeight: 800, color: "white", letterSpacing: -3, textShadow: `0 0 40px ${CEU}` }}>Na Prática</span>
         </div>
         <div style={{ marginTop: 18, fontSize: 64, fontWeight: 800, color: CIANO, opacity: b, transform: `translateY(${interpolate(b, [0, 1], [30, 0])}px)` }}>resolve isso.</div>
       </AbsoluteFill>
@@ -211,7 +211,7 @@ const CardsServicos: React.FC = () => {
   const entra = spring({ frame, fps: FPS, config: { damping: 16 } });
   return (
     <AbsoluteFill style={{ height: 960, background: `linear-gradient(160deg, ${CLARO} 0%, #E6F1FD 100%)`, padding: "110px 60px 0", fontFamily: FONTE, opacity: entra }}>
-      <div style={{ fontSize: 44, fontWeight: 800, color: MARINHO, marginBottom: 30 }}>o que a <span style={{ color: CEU }}>Impulse</span> faz:</div>
+      <div style={{ fontSize: 44, fontWeight: 800, color: MARINHO, marginBottom: 30 }}>o que a <span style={{ color: CEU }}>Na Prática</span> faz:</div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
         {SERVICOS.map((sv, i) => {
           const s = spring({ frame: frame - f(sv.s - C_FIM), fps: FPS, config: { damping: 11 } });
@@ -240,8 +240,8 @@ const CardFinal: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 40%, ${ELETRICO} 0%, ${ROYAL} 45%, ${MARINHO} 100%)`, clipPath: `circle(${fundo * 150}% at 50% 50%)`, alignItems: "center", justifyContent: "center", fontFamily: FONTE }}>
       <div style={{ position: "absolute", width: 620, height: 620, borderRadius: "50%", border: `4px dashed ${CIANO}55`, transform: `rotate(${orbita}deg)`, top: 420 }} />
-      <Img src={staticFile("ed001/impulse-avatar-c4-1080px.png")} style={{ width: 300, height: 300, borderRadius: 70, transform: `scale(${a})`, boxShadow: `0 0 80px ${CIANO}88`, marginTop: -120 }} />
-      <div style={{ fontSize: 96, fontWeight: 800, color: "white", marginTop: 70, opacity: b, transform: `translateY(${interpolate(b, [0, 1], [40, 0])}px)` }}>@impulseptu</div>
+      <Img src={staticFile("ed001/avatar.png")} style={{ width: 300, height: 300, borderRadius: 70, transform: `scale(${a})`, boxShadow: `0 0 80px ${CIANO}88`, marginTop: -120 }} />
+      <div style={{ fontSize: 96, fontWeight: 800, color: "white", marginTop: 70, opacity: b, transform: `translateY(${interpolate(b, [0, 1], [40, 0])}px)` }}>@napraticaofc</div>
       <div style={{ marginTop: 34, fontSize: 52, fontWeight: 800, color: MARINHO, background: CIANO, borderRadius: 60, padding: "20px 54px", opacity: c, transform: `scale(${interpolate(c, [0, 1], [0.7, 1])})` }}>Chama no direct</div>
       <div style={{ marginTop: 36, fontSize: 38, fontWeight: 600, color: "#BFD9F7", opacity: c }}>Paracatu e Noroeste de Minas</div>
     </AbsoluteFill>

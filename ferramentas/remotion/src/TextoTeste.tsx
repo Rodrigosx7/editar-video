@@ -1,6 +1,6 @@
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 
-// "Cada palavra sobe": uma palavra por vez, de baixo para cima. Cores Impulse.
+// "Cada palavra sobe": uma palavra por vez, de baixo para cima. Cores padrão.
 export type TextoTesteProps = { texto: string; destaque?: string; fundo?: boolean };
 
 export const TextoTeste: React.FC<TextoTesteProps> = ({ texto, destaque = "", fundo = true }) => {
