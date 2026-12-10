@@ -11,6 +11,9 @@ Leia `AGENTS.md` (raiz da Studio) antes. Regras da casa valem aqui: não sobresc
 - Projeto de edição: `edicoes/edNNN-slug/` com `bruto/` (vídeo original, **nunca alterar**), `build/` (temporários), `transcricao.json`, `plano-edicao.md`, `publicacao.md`.
 - Saída: `exportacoes/edNNN-slug.mp4` (se existir, renomeie o antigo para `_v1`, `_v2`…).
 
+## Vídeo narrado sem rosto (produto, notícia, ranking)
+Pedido do tipo "faz um vídeo sobre X" sem gravação do usuário: siga `references/videos-divulgacao.md` (pesquisa em fonte oficial → imagens reais → roteiro → voz Roberta na ElevenLabs → Whisper por palavra → Remotion). Modelo aprovado: `ferramentas/remotion/src/Duet.tsx`.
+
 ## Fluxo (não pule as pausas ⏸)
 
 1. **Receber o material.** Peça o caminho do vídeo (ou vídeos). Copie para `bruto/`. Rode `ffprobe` e anote resolução, fps, duração, orientação (rotação de celular) e se o áudio é estéreo/mono.
@@ -48,6 +51,8 @@ Leia `AGENTS.md` (raiz da Studio) antes. Regras da casa valem aqui: não sobresc
 - **batida/** (MIT, Mateus Nogueira): `analisar_batida.py`, `ataques.py`, `testar_sincronia.py` para cortes na batida.
 - **cortar_energia.py**: acha pausas pela energia do áudio (10 ms) e corta sem pegar palavra; `--remover` para takes ruins; `--render` gera o vídeo cortado e `palavras.json`.
 - **Whisper** (`stable_whisper` em `ferramentas/.venv-voz/`): transcrição por palavra.
+- **faster-whisper** (`ferramentas/.venv-whisper/`, Python 3.12) + `ferramentas/tr_words.py <audio> <saida.json>`: tempo por palavra em JSON `[{w, s, e}]` para narração gerada. Decodifica pelo ffmpeg (o `av` instalado não aceita `metadata_errors`).
+- **LegendaSync** (`ferramentas/remotion/src/LegendaSync.tsx`): legenda sincronizada com esse JSON (blocos de até 3 palavras, palavra falada em destaque, palavras-chave em laranja). Use em toda composição narrada.
 - **Remotion** (`ferramentas/remotion/`, Node 26): animações de texto, cards, listas e legendas em React. Composições em `src/`, registradas em `src/Root.tsx`. Render: `cd ferramentas/remotion; npx remotion render src/index.ts <Composicao> <saida.mp4> --props='{...}'`. Prévia interativa: `npm run studio`. Exemplo pronto: `TextoTeste` ("cada palavra sobe"). Gere overlays com fundo transparente (`--codec=prores --prores-profile=4444` ou sequência PNG) e componha sobre o vídeo com ffmpeg.
 - **yt-dlp** (`python -m yt_dlp`): baixar referências só para estudo, com autorização do usuário, em `edicoes/referencias/` (não republicar).
 
@@ -60,6 +65,8 @@ Leia `AGENTS.md` (raiz da Studio) antes. Regras da casa valem aqui: não sobresc
 - **Algo novo na tela a cada 1–2 s.** Nunca 4+ s só de rosto com legenda.
 - **Split tela na maior parte:** card animado grande em cima (metade), rosto embaixo; tela cheia de rosto só em momentos de emoção/ênfase.
 - **Mostrar prova** do que é dito (UI fake de app, timeline, antes × depois, listas que montam).
+- **Imagem real em toda cena:** sempre que o vídeo falar de um produto, ferramenta, marca ou pessoa, mostrar o visual real dele: logo oficial, mascote, print da tela, foto do produto, avatar do autor (ex.: GitHub `avatars.githubusercontent.com`, pasta `assets/` do repositório, newsroom/press kit, site oficial). Buscar antes de montar as cenas, salvar em `public/<video>/` e conferir cada imagem. Só usar imagens que existem de verdade; nunca inventar logo. Texto + card genérico sozinho deixa o vídeo fraco.
+- **Estímulo constante:** algo novo entrando na tela a cada 1–2 s (imagem, número subindo, ícone, selo, zoom), com som casado.
 - **Legenda variada:** 2–3 estilos de animação do catálogo (não um só), palavra-chave na cor de destaque.
 - **Ritmo:** zooms fortes (até 130%) em ênfases, transições com motion blur, shake leve em impactos; abertura com animação forte (ex.: placar de aeroporto, kinetic empilhado).
 - **Som:** cada animação com seu som casado, **mas trilha bem baixinha e efeitos discretos — nunca atrapalhar a voz.** Voz sempre em primeiro plano.
