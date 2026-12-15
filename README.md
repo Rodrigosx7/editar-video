@@ -14,6 +14,7 @@ Skill para o Claude Code editar vídeos curtos (Reels, TikTok, Shorts) a partir 
 | Pasta | Conteúdo |
 |---|---|
 | `.claude/skills/editar-video/` | a skill: passo a passo (`SKILL.md`) e referências (catálogo de animações, regras de design, números de edição) |
+| `.claude/skills/video-narrado/` | outro modo, separado: vídeo narrado sem rosto feito do zero (divulgação, notícia, aulas do curso de elétrica), com voz gerada; passo a passo próprio e guias em `references/` |
 | `.claude/skills/animacoes-prontas/` | modelos prontos de animação (vista explodida, rota no mapa, gráficos, 3D low-poly etc.) |
 | `ferramentas/` | scripts Python (cortes, emendas, mixagem, QC, folha de revisão), projeto Remotion, sincronia com a batida, modelos de animação |
 | `recursos/` | fontes, efeitos sonoros e trilha (todos CC0 ou OFL) e o registro de licenças |
@@ -44,6 +45,8 @@ npx skills add remotion-dev/skills
 
 ## Como usar
 Abra o Claude Code nesta pasta, coloque o vídeo em `edicoes/ed001-nome/bruto/` e peça **"edita meu vídeo"** (ou `/editar-video`). A skill para em três pontos para você aprovar: o plano, os efeitos de cada cena e uma prévia de 8 segundos. Depois renderiza, confere e entrega em `exportacoes/`.
+
+Para um vídeo narrado sem gravação sua ("faz um vídeo sobre X", "faz a aula 7"), peça normalmente: o Claude usa a skill `video-narrado`, que para no roteiro para você aprovar antes de gerar a voz.
 
 ## Personalize para a sua marca
 A seção "Identidade" do `SKILL.md` traz as cores e a fonte padrão (preto, branco e laranja). Troque pelos da sua marca e coloque seu logo em `recursos/marca/`.
