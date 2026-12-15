@@ -2,6 +2,7 @@
 
 Modelo aprovado pelo usuário em 10/12/2026 ("Agora ficou top!!!!"): `ferramentas/remotion/src/Duet.tsx` (Claude Duet, 37 s).
 Outros exemplos: `Top5.tsx` (ranking de repositórios com logos, aprovado), `Muse.tsx`, `Promo.tsx` (este último exporta os componentes base `C`, `F`, `s`, `useSp`, `clamp`, `Bg`, `Kin`, `Wipe`).
+Aulas do curso de elétrica (`EletricaAula1` a `6` e `EletricaInterruptor`): ver `curso-eletrica.md` (metodologia, fotos do Gemini, punch-in, legenda própria).
 
 Use quando o pedido for um vídeo sobre um produto, ferramenta, notícia ou lista ("faz um vídeo sobre X"), com narração gerada e sem gravação do usuário.
 
@@ -15,11 +16,22 @@ Use quando o pedido for um vídeo sobre um produto, ferramenta, notícia ou list
    - Repositórios: avatar do autor ou organização no GitHub e imagens da pasta `assets/` do repositório.
    - Monte uma folha de prévia com ffmpeg (`hstack`/`vstack`) e olhe antes de usar. Só imagem que existe de verdade; sem logo própria, use a da organização que publicou e diga isso.
 3. **Roteiro de 30–40 s** em `divulgacao/<video>/roteiro.md`: gancho forte nos 3 primeiros segundos, uma ideia por frase (cada frase vira uma cena com uma imagem), fim com "Comenta <PALAVRA> que eu te mando o link!". Tabela trecho → imagem.
-4. **Narração na ElevenLabs**: voz "Roberta - Smooth and Confident", modelo Eleven v4, tags `[excited]` no início e antes do fechamento. Gere pelo navegador; o download costuma falhar pelo navegador automatizado. Peça ao usuário para baixar pelo Histórico e informar o arquivo em `Downloads`. Mova para `public/voz-<video>.mp3`.
-5. **Transcrever com tempo por palavra:** `ferramentas/.venv-whisper/Scripts/python -I ferramentas/tr_words.py <audio.mp3> ferramentas/remotion/src/<video>-palavras.json` (faster-whisper `small`, decodifica pelo ffmpeg). Corrija só a grafia de nomes (Claude, Karpathy, REA…), juntando palavras quebradas ("e" + "-mail"), sem mexer nos tempos.
+4. **Narração na ElevenLabs**: voz "Roberta - Smooth and Confident" (`RGymW84CSmfVugnA5tvA`), modelo Eleven v4, tags `[excited]` no início e antes do fechamento. Com o conector da ElevenLabs, gere por ele (1 take; diga antes quantos créditos vai gastar, ~0,5 por caractere). Sem o conector, gere pelo navegador; o download costuma falhar pelo navegador automatizado. Se o MP3 não puder ser baixado daí, peça ao usuário para baixar pelo Histórico e mandar o arquivo (ou subir no Google Drive). Mova para `public/voz-<video>.mp3`.
+5. **Tempo por palavra:** se a ElevenLabs devolveu o tempo de cada palavra, use. Se não, transcreva: `ferramentas/.venv-whisper/Scripts/python -I ferramentas/tr_words.py <audio.mp3> ferramentas/remotion/src/<video>-palavras.json` (faster-whisper `small`, decodifica pelo ffmpeg). Corrija só a grafia de nomes (Claude, Karpathy, REA…), juntando palavras quebradas ("e" + "-mail"), sem mexer nos tempos.
+   Sem Whisper (modelo não baixa), alinhe pelo texto: `python3 ferramentas/alinhar_pausas.py narracao.txt voz.mp3 src/<video>-palavras.json` (acha as pausas e casa cada frase com o trecho falado). Confira a lista de frases que ele imprime.
 6. **Montar a composição** com os tempos das palavras (nunca segundos chutados): cada cena começa na primeira palavra da frase, e cada elemento entra no segundo em que a palavra correspondente é falada.
 7. **Prévia em folha:** `npx remotion still <Id> <png> --frame=N --scale=0.3` em um quadro por cena, juntando com `hstack`. Olhe: texto estourando a tela, logo errada, sobreposição com a legenda.
 8. **Render e áudio:** `npx remotion render <Id> bruto.mp4`, depois `loudnorm=I=-14:TP=-1:LRA=11` (AAC 192k, 48 kHz) e conferência com `ebur128`. Saída em `divulgacao/<video>/<nome>.mp4`. Mande com SendUserFile e o texto do post (com hashtags).
+
+## Ritmo e estímulo (pedido do usuário em 12/12/2026, vale para todos os vídeos)
+"Precisamos de mais estimulantes de dopamina nos vídeos" e "mais gancho emocional":
+- **Gancho emocional forte nos 2 primeiros segundos** (medo, surpresa, curiosidade), não só informativo.
+- **Algo muda a cada 1,5–2 s**: corte, foto nova, selo, número, zoom.
+- **Punch-in com tremida** nas palavras de impacto (ver `Punch` em `EletricaAula6.tsx`).
+- **Efeito sonoro casado** em cada entrada (`recursos/sfx`: whoosh, impacto, pop, clique, ding, buzz, tick).
+- **Loops abertos**: prometer o que vem a seguir ("no fim eu te mostro…", "na próxima aula…").
+
+"Mais demonstrações visuais": mostrar a coisa acontecendo (a IA respondendo, antes e depois, gráfico subindo, a peça por dentro, o disjuntor desarmando) em vez de texto parado. Use gravação de tela real em boa resolução onde der.
 
 ## Peças que funcionaram (Duet.tsx)
 
@@ -40,3 +52,6 @@ Use quando o pedido for um vídeo sobre um produto, ferramenta, notícia ou list
 - Legenda com tempo dividido por igual entre as palavras: fica dessincronizada. Sempre use o tempo real de cada palavra.
 - Vídeo só com texto e cards genéricos: o usuário achou fraco. Toda cena precisa de imagem real.
 - Imagem larga (tela 16:9) espremida num quadrado pequeno vira borrão: use o ícone oficial no lugar.
+- Prints de app borrados no celular (vídeo Muse): os prints tinham ~544 px de largura e ainda levavam zoom de 1,25–1,45 no `Phone`. Use prints com pelo menos 1000 px de largura e evite zoom grande sobre eles.
+- Aparelhos desenhados em código (disjuntor, DR) ficaram feios para o usuário: use foto realista do Gemini (ver `curso-eletrica.md`).
+- `tw("comenta")` pegou "comentários" no meio do vídeo: a busca de palavra casa pelo começo, então passe o tempo mínimo (`tw("comenta", 108)`).

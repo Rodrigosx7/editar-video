@@ -12,7 +12,7 @@ Leia `AGENTS.md` (raiz da Studio) antes. Regras da casa valem aqui: não sobresc
 - Saída: `exportacoes/edNNN-slug.mp4` (se existir, renomeie o antigo para `_v1`, `_v2`…).
 
 ## Vídeo narrado sem rosto (produto, notícia, ranking)
-Pedido do tipo "faz um vídeo sobre X" sem gravação do usuário: siga `references/videos-divulgacao.md` (pesquisa em fonte oficial → imagens reais → roteiro → voz Roberta na ElevenLabs → Whisper por palavra → Remotion). Modelo aprovado: `ferramentas/remotion/src/Duet.tsx`.
+Pedido do tipo "faz um vídeo sobre X" sem gravação do usuário: siga `references/videos-divulgacao.md` (pesquisa em fonte oficial → imagens reais → roteiro → voz Roberta na ElevenLabs → Whisper por palavra → Remotion). Modelo aprovado: `ferramentas/remotion/src/Duet.tsx`. Aula ou série didática (curso de elétrica): `references/curso-eletrica.md`, modelo `EletricaAula6.tsx`. Sem tempo por palavra da ElevenLabs nem Whisper: `ferramentas/alinhar_pausas.py`.
 
 ## Fluxo (não pule as pausas ⏸)
 
@@ -51,6 +51,7 @@ Pedido do tipo "faz um vídeo sobre X" sem gravação do usuário: siga `referen
 - **batida/** (MIT, Mateus Nogueira): `analisar_batida.py`, `ataques.py`, `testar_sincronia.py` para cortes na batida.
 - **cortar_energia.py**: acha pausas pela energia do áudio (10 ms) e corta sem pegar palavra; `--remover` para takes ruins; `--render` gera o vídeo cortado e `palavras.json`.
 - **Whisper** (`stable_whisper` em `ferramentas/.venv-voz/`): transcrição por palavra.
+- **alinhar_pausas.py**: tempo por palavra a partir do texto da narração + MP3 (pausas do ffmpeg + sílabas), para quando não há Whisper nem tempos da ElevenLabs. Saída no formato `[{w, s, e}]`.
 - **faster-whisper** (`ferramentas/.venv-whisper/`, Python 3.12) + `ferramentas/tr_words.py <audio> <saida.json>`: tempo por palavra em JSON `[{w, s, e}]` para narração gerada. Decodifica pelo ffmpeg (o `av` instalado não aceita `metadata_errors`).
 - **LegendaSync** (`ferramentas/remotion/src/LegendaSync.tsx`): legenda sincronizada com esse JSON (blocos de até 3 palavras, palavra falada em destaque, palavras-chave em laranja). Use em toda composição narrada.
 - **Remotion** (`ferramentas/remotion/`, Node 26): animações de texto, cards, listas e legendas em React. Composições em `src/`, registradas em `src/Root.tsx`. Render: `cd ferramentas/remotion; npx remotion render src/index.ts <Composicao> <saida.mp4> --props='{...}'`. Prévia interativa: `npm run studio`. Exemplo pronto: `TextoTeste` ("cada palavra sobe"). Gere overlays com fundo transparente (`--codec=prores --prores-profile=4444` ou sequência PNG) e componha sobre o vídeo com ffmpeg.
@@ -71,10 +72,18 @@ Pedido do tipo "faz um vídeo sobre X" sem gravação do usuário: siga `referen
 - **Ritmo:** zooms fortes (até 130%) em ênfases, transições com motion blur, shake leve em impactos; abertura com animação forte (ex.: placar de aeroporto, kinetic empilhado).
 - **Som:** cada animação com seu som casado, **mas trilha bem baixinha e efeitos discretos — nunca atrapalhar a voz.** Voz sempre em primeiro plano.
 
+## Pedidos do usuário de 12–13/12/2026 (valem para os próximos vídeos)
+- **Mais estímulo:** gancho emocional forte nos 2 primeiros segundos, corte ou elemento novo a cada 1,5–2 s, punch-in com tremida nas ênfases, efeito sonoro casado, loops abertos.
+- **Mais demonstração visual:** mostrar a coisa acontecendo (antes e depois, a IA respondendo, gráfico, a peça por dentro), menos texto parado; gravação de tela real em boa resolução onde der.
+- **Aparelhos em foto realista** gerada no Gemini com os prompts que você escreve (mesmo estilo, fundo cinza claro, sem texto); desenho em código só para esquema de circuito. Modelo de prompt em `references/curso-eletrica.md`.
+- **Prints de app** com pelo menos 1000 px de largura e sem zoom grande por cima (no vídeo Muse ficaram borrados).
+- **Curso/aula:** metodologia em `references/curso-eletrica.md` (retomar a aula anterior, analogia antes do termo, uma ideia por tela, conta com números na tela, resumo de 1 frase).
+
 ## Referências de estilo
 - `references/pesquisa-2026-12.md`: pesquisa de dez/2026 (zonas seguras, corte por energia, ducking, o que não vale a pena, repositórios para consultar antes de criar do zero).
 - `references/numeros-varg.md` (MIT, vargHQ): tabela de números padrão de corte, legenda, ritmo e som, com quando mudar cada um.
 - `references/design-rules-haidrrrry.md` e `references/motion-patterns-haidrrrry.md` (MIT): regras de cor/tipo/ritmo e receitas de animação Remotion (contadores, entradas, holds). Consulte ao criar cards novos.
+- `references/curso-eletrica.md`: aulas narradas do curso de elétrica (metodologia, fotos do Gemini, peças `Foto`, `Punch`, `Legenda`, sons e alinhamento da narração).
 - `references/estudo-estilo-reels.md`: split tela card+rosto, palavra-chave colorida, listas montando com a fala, pares som+animação de texto, catálogo de 60 animações de texto e as 5 ferramentas (Remotion, FFmpeg, Whisper, yt-dlp, Hyperframes). Leia antes do plano de edição (etapa 4).
 
 ## Dicas
